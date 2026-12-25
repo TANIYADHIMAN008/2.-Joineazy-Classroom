@@ -168,4 +168,147 @@ docker compose up --build
 
 Access the application:
 
-- Frontend: http://localhost
+- Frontend: http://localhost:5173
+- Backend: http://localhost:4000
+- API Health: http://localhost:4000/api/health
+
+### Option 2: Run Manually
+
+**Backend**
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file using `.env.example` and configure:
+
+```env
+DATABASE_URL=postgres://postgres:postgres@localhost:5432/joineazy
+JWT_SECRET=your_secure_secret
+ADMIN_SIGNUP_CODE=your_professor_signup_code
+CORS_ORIGIN=http://localhost:5173
+```
+
+Run the database seed script and start the server:
+
+```bash
+npm run seed
+npm run dev
+```
+
+**Frontend**
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+Create `.env`:
+
+```env
+VITE_API_URL=http://localhost:4000/api
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+---
+
+## Demo Accounts
+
+The seed script creates sample accounts for local development.
+
+| Role | Email | Password |
+|---|---|---|
+| Professor | professor@test.com | password123 |
+| Student | student1@test.com | password123 |
+| Student | student2@test.com | password123 |
+| Student | student3@test.com | password123 |
+| Student | student4@test.com | password123 |
+
+Sample course join codes:
+
+- `DBMS101`
+- `WEB202`
+
+**Note:** These are development credentials. Do not use them for production accounts.
+
+---
+
+## API Overview
+
+All API routes are prefixed with `/api`. Protected endpoints require a JWT bearer token.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/auth/register` | Register a user |
+| POST | `/auth/login` | Authenticate a user |
+| GET | `/auth/me` | Get current user |
+| GET | `/courses` | Get role-based courses |
+| POST | `/courses` | Create a course |
+| POST | `/courses/join` | Join a course |
+| GET | `/courses/:id` | Get course details |
+| GET/POST | `/courses/:id/assignments` | List or create assignments |
+| GET | `/assignments/:id` | Get assignment details |
+| PUT/DELETE | `/assignments/:id` | Update or delete assignment |
+| GET | `/assignments/:id/submissions` | View and filter submissions |
+| POST | `/assignments/:id/acknowledge` | Acknowledge submission |
+| GET | `/courses/:id/groups/mine` | Get current student's group |
+| POST | `/courses/:id/groups` | Create a group |
+| POST/DELETE | `/groups/:gid/members` | Add or remove group members |
+| PUT | `/groups/:gid/leader` | Transfer group leadership |
+
+---
+
+## Important Validation Rules
+
+- Only authenticated users can access protected endpoints.
+- Professors can manage only their own courses.
+- Students must be enrolled in a course to access its assignments.
+- Only group leaders can acknowledge group assignments.
+- Duplicate acknowledgments are prevented.
+- Group members must be enrolled and cannot belong to multiple groups within the same course.
+- Assignment submission type cannot be changed after submissions exist.
+
+---
+
+## Deployment
+
+The application is designed for deployment using:
+
+**Frontend – Vercel**
+- Root directory: `frontend`
+- Environment variable: `VITE_API_URL`
+
+**Backend – Render**
+- Root directory: `backend`
+- Configure `DATABASE_URL`, `JWT_SECRET`, `ADMIN_SIGNUP_CODE`, `CORS_ORIGIN`, and `PGSSL` if required by the database provider.
+
+Configure production environment variables securely. Never commit real secrets or credentials.
+
+---
+
+## Future Improvements
+
+- File upload support for assignment submissions.
+- Email notifications for upcoming deadlines.
+- Advanced professor analytics.
+- Additional assignment collaboration features.
+
+---
+
+## Author
+
+**Taniya Dhiman**
+
+GitHub: https://github.com/TANIYADHIMAN008
+
+---
+
+*Developed as part of the Joineazy Full Stack Internship – Task 2.*
