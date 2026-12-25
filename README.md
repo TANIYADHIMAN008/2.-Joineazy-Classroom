@@ -2,13 +2,12 @@
 
 A course-based assignment management platform designed for students and professors. Students can enroll in courses, view assignments, manage groups, and acknowledge submissions. Professors can create courses, manage assignments, enroll students, and monitor submission progress.
 
-**GitHub Repository:** https://github.com/TANIYADHIMAN008/2.-Joineazy-Classroom
+## Project Links
 
-**Live Demo:** [Add deployed frontend URL]
-
-**Backend API:** [Add deployed backend URL]/api/health
-
-**Demo Video:** [Add video link]
+- **GitHub Repository:** https://github.com/TANIYADHIMAN008/2.-Joineazy-Classroom
+- **Live Demo:** https://joineazy-classroom.vercel.app
+- **Backend API Health:** https://joineazy-classroom-api.onrender.com/api/health
+- **Demo Video:** https://drive.google.com/file/d/1OaINmnG7IoutejwfhleT5ddS5Yjvet-_/view
 
 ---
 
@@ -280,7 +279,7 @@ All API routes are prefixed with `/api`. Protected endpoints require a JWT beare
 
 ## Deployment
 
-The application is designed for deployment using:
+The application is deployed using:
 
 **Frontend – Vercel**
 - Root directory: `frontend`
